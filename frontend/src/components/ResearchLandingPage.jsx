@@ -17,7 +17,8 @@ import {
   Server, 
   AlertTriangle,
   FileCode,
-  Globe
+  Globe,
+  Compass
 } from 'lucide-react';
 
 export default function ResearchLandingPage({ onLaunchConsole }) {
@@ -117,72 +118,72 @@ export default function ResearchLandingPage({ onLaunchConsole }) {
   ];
 
   return (
-    <div className="space-y-16 py-6 font-sans">
+    <div className="space-y-12 py-4 font-sans">
       
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden card-panel p-8 sm:p-12 border-white/10">
-        <div className="max-w-4xl space-y-6">
+      <section className="relative overflow-hidden card-panel p-6 sm:p-10 border-[#232730] tactical-corner">
+        <div className="max-w-4xl space-y-5">
           
           {/* Badges */}
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider badge-blue flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-2 font-mono">
+            <span className="px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider badge-cadmium flex items-center gap-1.5">
               <Shield className="w-3.5 h-3.5" />
-              SIH Problem Statement SIH1524
+              SIH PROBLEM STATEMENT: SIH1524
             </span>
-            <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider badge-zinc">
-              ISRO / Space Technology & Cyber Defense
+            <span className="px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider badge-steel">
+              ISRO // SPACE TECH &amp; CYBER DEFENSE
             </span>
-            <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider badge-emerald">
-              100% Pure Software
+            <span className="px-2.5 py-1 rounded text-[11px] font-bold uppercase tracking-wider badge-emerald">
+              100% PURE SOFTWARE
             </span>
           </div>
 
           {/* Main Title */}
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
-            Autonomous Sovereign AI Threat Defense & Zero-Trust DNS Gateway
+          <h1 className="text-2xl sm:text-4xl font-bold font-mono tracking-tight text-[#F2F4F8] uppercase leading-tight">
+            Autonomous Sovereign AI Threat Defense &amp; Zero-Trust DNS Gateway
           </h1>
 
           {/* Subtitle */}
-          <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-3xl">
-            VajraDNS is a next-generation cyber defense appliance engineered to protect sovereign space, defense, and enterprise infrastructure. Combining <strong className="text-white">real-time AI DGA classification</strong>, <strong className="text-white">STIX/TAXII threat intelligence</strong>, and <strong className="text-white">Shannon entropy tunneling detection</strong>, VajraDNS neutralizes cyber attacks at wire speed (<strong className="text-emerald-400 font-mono">&lt; 20ms</strong>).
+          <p className="text-sm sm:text-base text-[#C0C6D2] leading-relaxed max-w-3xl font-sans">
+            VajraDNS is a high-speed sovereign DNS defense gateway engineered for ground station telemetry (ISTRAC/URSC) and defense subnets. Operating across an early-exit 4-Tier Zero-Trust pipeline, it combines <strong className="text-white">15-dimensional AI DGA classification</strong>, <strong className="text-white">10M-bit STIX/TAXII Bloom filters</strong>, and <strong className="text-white">Shannon entropy tunneling shields</strong> to neutralize zero-day cyber attacks at wire speed (<strong className="text-[#00E599] font-mono">&lt; 20ms P90</strong>).
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             <button
               onClick={onLaunchConsole}
-              className="btn-primary px-6 py-3 text-sm font-semibold shadow-lg shadow-blue-900/30"
+              className="btn-primary px-5 py-2.5 text-xs font-mono font-bold"
             >
-              <span>Launch Live SOC Defense Console</span>
+              <span>Launch Live SOC Console</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
             <a
               href="#architecture"
-              className="btn-secondary px-5 py-3 text-sm font-semibold"
+              className="btn-secondary px-4 py-2.5 text-xs font-mono font-bold"
             >
               <span>Explore System Architecture</span>
-              <ChevronRight className="w-4 h-4 text-zinc-400" />
+              <ChevronRight className="w-4 h-4 text-[#7D8494]" />
             </a>
           </div>
 
           {/* 4 Live Verified Benchmark Stats */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8 border-t border-white/[0.08]">
-            <div className="p-3.5 bg-zinc-900/80 rounded-xl border border-white/[0.05]">
-              <div className="text-2xl font-bold font-mono text-white">99.17%</div>
-              <div className="text-xs text-zinc-400 mt-0.5">AI DGA Model Accuracy</div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-[#232730]">
+            <div className="p-3 bg-[#15181F] rounded border border-[#232730]">
+              <div className="text-xl font-bold font-mono text-[#F2F4F8]">99.17%</div>
+              <div className="text-[10.5px] font-mono text-[#7D8494] mt-0.5">AI DGA Model Accuracy</div>
             </div>
-            <div className="p-3.5 bg-zinc-900/80 rounded-xl border border-white/[0.05]">
-              <div className="text-2xl font-bold font-mono text-emerald-400">1.08 ms</div>
-              <div className="text-xs text-zinc-400 mt-0.5">AI Inference Latency</div>
+            <div className="p-3 bg-[#15181F] rounded border border-[#232730]">
+              <div className="text-xl font-bold font-mono text-[#00E599]">1.08 ms</div>
+              <div className="text-[10.5px] font-mono text-[#7D8494] mt-0.5">AI Inference Latency</div>
             </div>
-            <div className="p-3.5 bg-zinc-900/80 rounded-xl border border-white/[0.05]">
-              <div className="text-2xl font-bold font-mono text-blue-400">&lt; 0.05 ms</div>
-              <div className="text-xs text-zinc-400 mt-0.5">Bloom Filter Lookup</div>
+            <div className="p-3 bg-[#15181F] rounded border border-[#232730]">
+              <div className="text-xl font-bold font-mono text-[#FF5500]">&lt; 0.05 ms</div>
+              <div className="text-[10.5px] font-mono text-[#7D8494] mt-0.5">Bloom Filter Lookup</div>
             </div>
-            <div className="p-3.5 bg-zinc-900/80 rounded-xl border border-white/[0.05]">
-              <div className="text-2xl font-bold font-mono text-rose-400">0.00%</div>
-              <div className="text-xs text-zinc-400 mt-0.5">Hardware Dependency</div>
+            <div className="p-3 bg-[#15181F] rounded border border-[#232730]">
+              <div className="text-xl font-bold font-mono text-[#00E599]">0.00%</div>
+              <div className="text-[10.5px] font-mono text-[#7D8494] mt-0.5">Hardware Dependency</div>
             </div>
           </div>
 
@@ -190,45 +191,47 @@ export default function ResearchLandingPage({ onLaunchConsole }) {
       </section>
 
       {/* 2. THE PROBLEM STATEMENT & THREAT LANDSCAPE */}
-      <section className="space-y-6">
-        <div className="flex items-center space-x-3">
-          <div className="p-2 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400">
-            <AlertTriangle className="w-5 h-5" />
+      <section className="space-y-4">
+        <div className="flex items-center space-x-2.5">
+          <div className="p-1.5 rounded bg-[#FF3B30]/10 border border-[#FF3B30]/30 text-[#FF3B30]">
+            <AlertTriangle className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="text-xl font-bold text-white">The Threat Landscape & Problem Statement</h2>
-            <p className="text-xs text-zinc-400">Why legacy DNS resolvers fail against modern adversarial campaigns</p>
+            <h2 className="text-base font-mono font-bold uppercase tracking-wider text-[#F2F4F8]">
+              THE ADVERSARIAL LANDSCAPE &amp; PORT 53 BLIND SPOT
+            </h2>
+            <p className="text-[11px] font-mono text-[#7D8494]">Why perimeter firewalls collapse against zero-day DGA and DNS tunneling attacks</p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           
-          <div className="card-panel p-6 space-y-3">
-            <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-rose-400 font-bold font-mono text-sm">
+          <div className="card-panel p-5 space-y-2.5 border-[#232730]">
+            <div className="w-7 h-7 rounded bg-[#15181F] border border-[#232730] flex items-center justify-center text-[#FF5500] font-bold font-mono text-xs">
               01
             </div>
-            <h3 className="text-base font-semibold text-white">Zero-Day DGA Botnets Bypass Static Blacklists</h3>
-            <p className="text-xs text-zinc-400 leading-relaxed">
+            <h3 className="text-xs font-mono font-bold text-[#F2F4F8] uppercase">Zero-Day DGAs Evade Static Blacklists</h3>
+            <p className="text-xs font-sans text-[#8C93A3] leading-relaxed">
               Adversaries (Conficker, Locky, GameOver Zeus) generate thousands of randomized pseudo-domain C2 addresses daily. Static blacklist databases cannot keep pace with algorithmic generation, creating an indefensible detection window.
             </p>
           </div>
 
-          <div className="card-panel p-6 space-y-3">
-            <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-amber-400 font-bold font-mono text-sm">
+          <div className="card-panel p-5 space-y-2.5 border-[#232730]">
+            <div className="w-7 h-7 rounded bg-[#15181F] border border-[#232730] flex items-center justify-center text-[#FFD000] font-bold font-mono text-xs">
               02
             </div>
-            <h3 className="text-base font-semibold text-white">Covert DNS Tunneling & Data Theft</h3>
-            <p className="text-xs text-zinc-400 leading-relaxed">
+            <h3 className="text-xs font-mono font-bold text-[#F2F4F8] uppercase">Covert DNS Tunneling Exfiltration</h3>
+            <p className="text-xs font-sans text-[#8C93A3] leading-relaxed">
               Because UDP port 53 is almost universally permitted through enterprise firewalls, state-sponsored APTs encode classified telemetry into subdomains (e.g. Base64 chunks over TXT records), exfiltrating intelligence undetected.
             </p>
           </div>
 
-          <div className="card-panel p-6 space-y-3">
-            <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-blue-400 font-bold font-mono text-sm">
+          <div className="card-panel p-5 space-y-2.5 border-[#232730]">
+            <div className="w-7 h-7 rounded bg-[#15181F] border border-[#232730] flex items-center justify-center text-[#00E599] font-bold font-mono text-xs">
               03
             </div>
-            <h3 className="text-base font-semibold text-white">The Millisecond SLA Constraint</h3>
-            <p className="text-xs text-zinc-400 leading-relaxed">
+            <h3 className="text-xs font-mono font-bold text-[#F2F4F8] uppercase">The Sub-100ms Latency Dilemma</h3>
+            <p className="text-xs font-sans text-[#8C93A3] leading-relaxed">
               Standard deep neural networks (PyTorch / TensorFlow) take 30–80ms per inference, causing query timeouts in mission-critical networks. VajraDNS solves this with a 1.08ms optimized LightGBM/ONNX gradient-boosted engine.
             </p>
           </div>
@@ -237,80 +240,82 @@ export default function ResearchLandingPage({ onLaunchConsole }) {
       </section>
 
       {/* 3. THE 4-TIER ZERO-TRUST DEFENSE ARCHITECTURE */}
-      <section id="architecture" className="space-y-6">
-        <div className="flex items-center space-x-3">
-          <div className="p-2 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400">
-            <Layers className="w-5 h-5" />
+      <section id="architecture" className="space-y-4">
+        <div className="flex items-center space-x-2.5">
+          <div className="p-1.5 rounded bg-[#FF5500]/10 border border-[#FF5500]/30 text-[#FF5500]">
+            <Layers className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="text-xl font-bold text-white">The 4-Tier Zero-Trust Early-Exit Pipeline</h2>
-            <p className="text-xs text-zinc-400">Multi-tier deep inspection guaranteeing sub-20ms resolution latency</p>
+            <h2 className="text-base font-mono font-bold uppercase tracking-wider text-[#F2F4F8]">
+              THE 4-TIER ZERO-TRUST EARLY-EXIT PIPELINE
+            </h2>
+            <p className="text-[11px] font-mono text-[#7D8494]">Multi-tier deep inspection guaranteeing sub-20ms resolution latency</p>
           </div>
         </div>
 
         {/* Tier Selector Tabs */}
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
           {tiers.map((t, idx) => (
             <button
               key={t.id}
               onClick={() => setActiveTierDetail(idx)}
-              className={`p-4 text-left rounded-xl border transition-all ${
+              className={`p-3.5 text-left rounded border transition-all ${
                 activeTierDetail === idx
-                  ? 'bg-[#151C2C] border-blue-500/60 shadow-md shadow-blue-950/40'
-                  : 'card-panel hover:border-white/20'
+                  ? 'bg-[#1A1E27] border-[#FF5500] shadow-sm'
+                  : 'bg-[#111318] border-[#232730] hover:border-[#3B4252]'
               }`}
             >
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-mono font-bold text-blue-400">STAGE 0{t.id}</span>
-                <span className="text-[10px] font-mono text-emerald-400 font-semibold">{t.latency}</span>
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-[10.5px] font-mono font-bold text-[#FF5500]">STAGE 0{t.id}</span>
+                <span className="text-[9.5px] font-mono text-[#00E599] font-semibold">{t.latency}</span>
               </div>
-              <h4 className="text-xs font-semibold text-white truncate">{t.name.split(':')[0]}</h4>
-              <div className="text-[11px] text-zinc-400 truncate mt-1">{t.complexity}</div>
+              <h4 className="text-xs font-mono font-bold text-[#F2F4F8] truncate">{t.name.split(':')[0]}</h4>
+              <div className="text-[10.5px] font-mono text-[#7D8494] truncate mt-0.5">{t.complexity}</div>
             </button>
           ))}
         </div>
 
         {/* Active Tier Deep-Dive Panel */}
-        <div className="card-panel p-6 sm:p-8 space-y-5">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+        <div className="card-panel p-5 sm:p-6 space-y-4 border-[#232730]">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-[#232730]">
             <div>
-              <span className="text-xs font-mono font-bold text-blue-400 uppercase tracking-wider">
-                Technical Specification: Stage 0{tiers[activeTierDetail].id}
+              <span className="text-[10.5px] font-mono font-bold text-[#FF5500] uppercase tracking-wider">
+                TECHNICAL SPECIFICATION // STAGE 0{tiers[activeTierDetail].id}
               </span>
-              <h3 className="text-lg font-bold text-white mt-1">
+              <h3 className="text-sm font-mono font-bold text-[#F2F4F8] mt-0.5">
                 {tiers[activeTierDetail].name}
               </h3>
             </div>
-            <div className="flex items-center space-x-4 font-mono text-xs">
-              <div className="px-3 py-1 rounded bg-zinc-900 border border-white/10 text-emerald-400 font-bold">
+            <div className="flex items-center space-x-3 font-mono text-xs">
+              <div className="px-2.5 py-1 rounded bg-[#0B0D11] border border-[#232730] text-[#00E599] font-bold">
                 Latency: {tiers[activeTierDetail].latency}
               </div>
-              <div className="px-3 py-1 rounded bg-zinc-900 border border-white/10 text-zinc-300">
+              <div className="px-2.5 py-1 rounded bg-[#0B0D11] border border-[#232730] text-[#C0C6D2]">
                 Complexity: {tiers[activeTierDetail].complexity}
               </div>
             </div>
           </div>
 
-          <p className="text-sm text-zinc-300 leading-relaxed">
+          <p className="text-xs text-[#C0C6D2] leading-relaxed">
             {tiers[activeTierDetail].description}
           </p>
 
           {/* Mathematical Proof Box */}
-          <div className="p-4 rounded-xl bg-[#0B0F19] border border-white/[0.08] font-mono text-xs text-zinc-200">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-blue-400 block mb-1">
-              Mathematical Foundation & Algorithm:
+          <div className="p-3.5 rounded bg-[#0B0D11] border border-[#232730] font-mono text-xs text-[#E2E6EE]">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF5500] block mb-1">
+              Mathematical Derivation &amp; Bounds:
             </span>
-            <div className="text-xs text-zinc-300 leading-relaxed">
+            <div className="text-xs text-[#C0C6D2] leading-relaxed">
               {tiers[activeTierDetail].math}
             </div>
           </div>
 
           {/* Key Capabilities Bullet Points */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
             {tiers[activeTierDetail].details.map((point, i) => (
-              <div key={i} className="p-3.5 rounded-lg bg-zinc-900/60 border border-white/[0.05] flex items-start space-x-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-                <span className="text-xs text-zinc-300 leading-normal">{point}</span>
+              <div key={i} className="p-3 rounded bg-[#15181F] border border-[#232730] flex items-start space-x-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#00E599] flex-shrink-0 mt-0.5" />
+                <span className="text-xs font-sans text-[#C0C6D2] leading-normal">{point}</span>
               </div>
             ))}
           </div>
@@ -318,34 +323,36 @@ export default function ResearchLandingPage({ onLaunchConsole }) {
       </section>
 
       {/* 4. SIH1524 REQUIREMENTS & COMPLIANCE MATRIX */}
-      <section className="space-y-6">
-        <div className="flex items-center space-x-3">
-          <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
-            <CheckCircle2 className="w-5 h-5" />
+      <section className="space-y-4">
+        <div className="flex items-center space-x-2.5">
+          <div className="p-1.5 rounded bg-[#00E599]/10 border border-[#00E599]/30 text-[#00E599]">
+            <CheckCircle2 className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="text-xl font-bold text-white">Ministry Requirements & Compliance Matrix</h2>
-            <p className="text-xs text-zinc-400">Mapped 1:1 against SIH Problem Statement SIH1524 (ISRO / Space Tech)</p>
+            <h2 className="text-base font-mono font-bold uppercase tracking-wider text-[#F2F4F8]">
+              MINISTRY REQUIREMENTS &amp; 100% COMPLIANCE MATRIX
+            </h2>
+            <p className="text-[11px] font-mono text-[#7D8494]">Mapped 1:1 against SIH Problem Statement SIH1524 (ISRO / Space Tech)</p>
           </div>
         </div>
 
-        <div className="card-panel overflow-hidden">
+        <div className="card-panel overflow-hidden border-[#232730]">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#151C2C] border-b border-white/[0.08] text-zinc-400 uppercase font-mono text-[11px]">
+              <thead className="bg-[#15181F] border-b border-[#232730] text-[#7D8494] uppercase font-mono text-[10.5px]">
                 <tr>
-                  <th className="py-3 px-5">Ministry Requirement</th>
-                  <th className="py-3 px-5">VajraDNS Engineered Solution</th>
-                  <th className="py-3 px-5 text-right">Verification Status</th>
+                  <th className="py-3 px-4">Ministry Requirement</th>
+                  <th className="py-3 px-4">VajraDNS Engineered Solution</th>
+                  <th className="py-3 px-4 text-right">Verification Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.05]">
+              <tbody className="divide-y divide-[#232730]">
                 {complianceItems.map((item, idx) => (
-                  <tr key={idx} className="hover:bg-white/[0.02] transition">
-                    <td className="py-3.5 px-5 font-semibold text-white max-w-xs">{item.req}</td>
-                    <td className="py-3.5 px-5 text-zinc-300 font-sans leading-relaxed">{item.solution}</td>
-                    <td className="py-3.5 px-5 text-right font-mono font-bold text-emerald-400 whitespace-nowrap">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full badge-emerald">
+                  <tr key={idx} className="hover:bg-[#15181F] transition">
+                    <td className="py-3 px-4 font-mono font-bold text-[#F2F4F8] max-w-xs">{item.req}</td>
+                    <td className="py-3 px-4 text-[#C0C6D2] font-sans leading-relaxed">{item.solution}</td>
+                    <td className="py-3 px-4 text-right font-mono font-bold text-[#00E599] whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded badge-emerald text-[10px]">
                         <CheckCircle2 className="w-3 h-3" />
                         {item.status}
                       </span>
@@ -359,22 +366,22 @@ export default function ResearchLandingPage({ onLaunchConsole }) {
       </section>
 
       {/* 5. BOTTOM LAUNCH BANNER */}
-      <section className="card-panel p-8 sm:p-10 text-center space-y-5 border-white/10 bg-gradient-to-b from-[#111624] to-[#0D121F]">
-        <div className="w-12 h-12 rounded-2xl bg-blue-600/10 border border-blue-500/30 flex items-center justify-center text-blue-400 mx-auto shadow-inner">
-          <Shield className="w-6 h-6" />
+      <section className="card-panel p-6 sm:p-8 text-center space-y-4 border-[#232730] bg-[#111318] tactical-corner">
+        <div className="w-10 h-10 rounded bg-[#1A1E26] border border-[#2F3646] flex items-center justify-center text-[#FF5500] mx-auto">
+          <Shield className="w-5 h-5" />
         </div>
-        <div className="max-w-2xl mx-auto space-y-2">
-          <h2 className="text-2xl font-bold text-white">
-            Ready to Explore the Live Operational SOC Dashboard?
+        <div className="max-w-2xl mx-auto space-y-1">
+          <h2 className="text-lg font-mono font-bold uppercase text-[#F2F4F8]">
+            READY TO EXPLORE THE LIVE OPERATIONAL SOC DASHBOARD?
           </h2>
-          <p className="text-xs text-zinc-400">
+          <p className="text-xs text-[#8C93A3] font-sans">
             Launch live cyber warfare simulations, inspect real-time Explainable AI attributions, and analyze raw network captures.
           </p>
         </div>
 
         <button
           onClick={onLaunchConsole}
-          className="btn-primary px-8 py-3.5 text-sm font-semibold shadow-xl shadow-blue-900/40"
+          className="btn-primary px-6 py-3 text-xs font-mono font-bold"
         >
           <span>Launch Live VajraDNS SOC Console</span>
           <ArrowRight className="w-4 h-4" />

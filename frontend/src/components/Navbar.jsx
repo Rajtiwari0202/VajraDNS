@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shield, Activity, Terminal, BarChart2, Database, FileSearch, Zap, BookOpen } from 'lucide-react';
+import { Shield, Activity, Terminal, BarChart2, Database, FileSearch, Zap, BookOpen, Compass, Radio } from 'lucide-react';
 
 export default function Navbar({ activeTab, setActiveTab, isConnected, metrics }) {
   const tabs = [
@@ -13,33 +13,35 @@ export default function Navbar({ activeTab, setActiveTab, isConnected, metrics }
   ];
 
   return (
-    <header className="border-b border-white/[0.08] bg-[#0D121F]/90 backdrop-blur-md sticky top-0 z-50">
+    <header className="border-b border-[#232730] bg-[#0E1015]/95 backdrop-blur-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           
-          {/* Logo & Product Meta */}
+          {/* Logo & Aerospace Telemetry Meta */}
           <div 
             onClick={() => setActiveTab('overview')}
-            className="flex items-center space-x-3.5 cursor-pointer group"
+            className="flex items-center space-x-3 cursor-pointer group"
           >
-            <div className="w-9 h-9 rounded-xl bg-blue-600/10 border border-blue-500/30 flex items-center justify-center text-blue-400 shadow-inner group-hover:border-blue-400/50 transition">
-              <Shield className="w-5 h-5" />
+            <div className="w-8 h-8 rounded bg-[#1A1E26] border border-[#2F3646] flex items-center justify-center text-[#FF5500] shadow-inner group-hover:border-[#FF5500]/60 transition-colors">
+              <Shield className="w-4 h-4" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <span className="text-base font-bold tracking-tight text-white">
-                  Vajra<span className="text-blue-400 font-semibold">DNS</span>
+                <span className="text-sm font-bold tracking-tight text-[#F2F4F8] uppercase font-mono">
+                  Vajra<span className="text-[#FF5500]">DNS</span>
                 </span>
-                <span className="px-2 py-0.5 text-[10px] font-semibold tracking-wide uppercase bg-zinc-800 text-zinc-300 rounded border border-white/10">
-                  SIH1524
+                <span className="px-1.5 py-0.5 text-[9px] font-mono font-bold uppercase bg-[#181C24] text-[#A0A6B5] rounded border border-[#2B313E]">
+                  ISRO // SIH1524
                 </span>
               </div>
-              <p className="text-[11px] text-zinc-400 leading-none mt-0.5">Sovereign AI Threat Defense Gateway</p>
+              <p className="text-[10px] font-mono text-[#7D8494] leading-none mt-0.5">
+                Sovereign Autonomous Zero-Trust Defense Gateway
+              </p>
             </div>
           </div>
 
-          {/* Segmented Navigation */}
-          <nav className="hidden lg:flex items-center p-1 bg-[#131926] rounded-xl border border-white/[0.08]">
+          {/* Segmented Mechanical Navigation */}
+          <nav className="hidden lg:flex items-center p-1 bg-[#12151B] rounded border border-[#232730]">
             {tabs.map((t) => {
               const Icon = t.icon;
               const isActive = activeTab === t.id;
@@ -47,38 +49,38 @@ export default function Navbar({ activeTab, setActiveTab, isConnected, metrics }
                 <button
                   key={t.id}
                   onClick={() => setActiveTab(t.id)}
-                  className={`flex items-center space-x-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                  className={`flex items-center space-x-1.5 px-3 py-1.5 rounded text-xs font-medium transition-all ${
                     isActive
-                      ? 'bg-blue-600 text-white font-semibold shadow-md shadow-blue-900/30'
-                      : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]'
+                      ? 'bg-[#FF5500] text-white font-semibold shadow-sm'
+                      : 'text-[#8C93A3] hover:text-[#F2F4F8] hover:bg-[#1A1E27]'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-zinc-400'}`} />
+                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-[#7D8494]'}`} />
                   <span>{t.label}</span>
                 </button>
               );
             })}
           </nav>
 
-          {/* Telemetry & Connection Status */}
-          <div className="flex items-center space-x-4">
-            <div className="flex items-center space-x-2 px-3 py-1 rounded-full bg-[#131926] border border-white/[0.08] text-xs">
-              <span className={`w-2 h-2 rounded-full ${isConnected ? 'bg-emerald-400 shadow-sm shadow-emerald-400/50 animate-pulse' : 'bg-rose-500'}`} />
-              <span className={isConnected ? 'text-zinc-200 font-medium text-[11px]' : 'text-rose-400 text-[11px]'}>
-                {isConnected ? 'Telemetry Active' : 'Offline'}
+          {/* Aerospace Telemetry & G-Force Status */}
+          <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-2 px-2.5 py-1 rounded bg-[#12151B] border border-[#232730] text-xs font-mono">
+              <span className={`w-1.5 h-1.5 rounded-full ${isConnected ? 'bg-[#00E599] shadow-sm shadow-[#00E599]/50 animate-pulse' : 'bg-[#FF3B30]'}`} />
+              <span className={isConnected ? 'text-[#C7CBD4] text-[10.5px]' : 'text-[#FF3B30] text-[10.5px]'}>
+                {isConnected ? 'STREAM: 0.0g INERTIA' : 'DISCONNECTED'}
               </span>
             </div>
 
-            <div className="hidden sm:flex items-center space-x-4 pl-4 border-l border-white/[0.08]">
+            <div className="hidden sm:flex items-center space-x-3 pl-3 border-l border-[#232730]">
               <div className="text-right">
-                <span className="text-[10px] uppercase font-mono text-zinc-400 block leading-none">Queries</span>
-                <span className="text-xs font-mono font-bold text-white mt-1 block">
+                <span className="text-[9px] uppercase font-mono text-[#7D8494] block leading-none">Queries</span>
+                <span className="text-xs font-mono font-bold text-[#F2F4F8] mt-0.5 block">
                   {metrics?.total_queries !== undefined ? metrics.total_queries : 0}
                 </span>
               </div>
               <div className="text-right">
-                <span className="text-[10px] uppercase font-mono text-zinc-400 block leading-none">Block Rate</span>
-                <span className="text-xs font-mono font-bold text-rose-400 mt-1 block">
+                <span className="text-[9px] uppercase font-mono text-[#7D8494] block leading-none">Interceptions</span>
+                <span className="text-xs font-mono font-bold text-[#FF5500] mt-0.5 block">
                   {metrics?.block_rate_pct !== undefined ? metrics.block_rate_pct : 0}%
                 </span>
               </div>

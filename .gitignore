@@ -51,6 +51,7 @@ Thumbs.db
 *.docx
 backend/extract_pptx.py
 backend/generate_sih_presentation.py
+backend/generate_demo_files.py
 
 # Logs & Temporary Files
 *.log

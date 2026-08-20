@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,141 +6,197 @@
 
 @layer base {
   body {
-    background-color: #0B0E17;
-    color: #E2E8F0;
+    background-color: #0A0C10;
+    color: #F2F4F8;
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+    letter-spacing: -0.01em;
   }
 }
 
-/* Scrollbar Styling */
+/* Aerospace Tactical Grid Backdrop */
+.telemetry-grid {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Tactile Precision Scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0E17;
+  background: #0A0C10;
 }
 ::-webkit-scrollbar-thumb {
-  background: #232D3F;
-  border-radius: 4px;
+  background: #232730;
+  border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #3A404E;
 }
 
-/* Enterprise Design System Classes */
+/* -------------------------------------------------------------
+   TACTILE KINETIC & AEROSPACE DESIGN SYSTEM TOKENS
+---------------------------------------------------------------- */
+
+/* Mechanical Matte Carbon Panel */
 .card-panel {
-  background: #111624;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+  background: #111318;
+  border: 1px solid #232730;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  position: relative;
 }
 
+/* Tactile Interactive Module */
 .card-panel-interactive {
-  background: #111624;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  transition: all 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  background: #111318;
+  border: 1px solid #232730;
+  border-radius: 6px;
+  transition: all 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
-
 .card-panel-interactive:hover {
-  border-color: rgba(255, 255, 255, 0.16);
-  background: #151C2C;
+  border-color: #3B4252;
+  background: #15181F;
   transform: translateY(-1px);
 }
+.card-panel-interactive:active {
+  transform: translateY(0);
+  background: #0E1015;
+}
 
+/* Mechanical Cadmium Action Button (Primary) */
 .btn-primary {
-  background: #2563EB;
+  background: #FF5500;
   color: #FFFFFF;
-  font-weight: 500;
-  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   padding: 8px 16px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3);
-  transition: all 150ms ease;
+  border-radius: 4px;
+  border: 1px solid #FF6B1A;
+  box-shadow: 0 2px 6px rgba(255, 85, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 100ms ease-out;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 7px;
 }
 .btn-primary:hover {
-  background: #1D4ED8;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+  background: #E64C00;
+  border-color: #FF7726;
+  box-shadow: 0 3px 12px rgba(255, 85, 0, 0.4);
 }
 .btn-primary:active {
-  transform: scale(0.98);
+  transform: translateY(1px);
+  background: #CC4400;
+  box-shadow: 0 1px 3px rgba(255, 85, 0, 0.2);
 }
 
+/* Titanium Tactile Button (Secondary) */
 .btn-secondary {
-  background: #1E2638;
-  color: #E2E8F0;
+  background: #1C2028;
+  color: #E2E6EE;
+  font-family: 'Inter', sans-serif;
   font-weight: 500;
-  font-size: 13px;
+  font-size: 12.5px;
   padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  transition: all 150ms ease;
+  border-radius: 4px;
+  border: 1px solid #2F3542;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: all 100ms ease-out;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
 }
 .btn-secondary:hover {
-  background: #263248;
+  background: #252B37;
   color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: #434B5C;
 }
 .btn-secondary:active {
-  transform: scale(0.98);
+  transform: translateY(1px);
+  background: #161A22;
 }
 
+/* Monospace Tactical Input Field */
 .input-clean {
-  background: #0B0F19;
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  color: #F8FAFC;
+  background: #0B0D11;
+  border: 1px solid #282E3A;
+  color: #F2F4F8;
   font-family: 'JetBrains Mono', monospace;
   font-size: 12.5px;
-  border-radius: 8px;
+  border-radius: 4px;
   padding: 8px 12px;
-  transition: all 150ms ease;
+  transition: all 120ms ease;
 }
 .input-clean:focus {
   outline: none;
-  border-color: #3B82F6;
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  border-color: #FF5500;
+  box-shadow: 0 0 0 1px #FF5500, inset 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
-/* Status Badges */
+/* Precision Aerospace Badges */
 .badge-emerald {
-  background: rgba(16, 185, 129, 0.1);
-  color: #34D399;
-  border: 1px solid rgba(16, 185, 129, 0.22);
+  background: rgba(0, 229, 153, 0.08);
+  color: #00E599;
+  border: 1px solid rgba(0, 229, 153, 0.25);
 }
 
 .badge-rose {
-  background: rgba(244, 63, 94, 0.1);
-  color: #FB7185;
-  border: 1px solid rgba(244, 63, 94, 0.22);
-}
-
-.badge-blue {
-  background: rgba(59, 130, 246, 0.1);
-  color: #60A5FA;
-  border: 1px solid rgba(59, 130, 246, 0.22);
+  background: rgba(255, 59, 48, 0.09);
+  color: #FF3B30;
+  border: 1px solid rgba(255, 59, 48, 0.25);
 }
 
 .badge-amber {
-  background: rgba(245, 158, 11, 0.1);
-  color: #FBBF24;
-  border: 1px solid rgba(245, 158, 11, 0.22);
+  background: rgba(255, 208, 0, 0.09);
+  color: #FFD000;
+  border: 1px solid rgba(255, 208, 0, 0.25);
 }
 
-.badge-zinc {
-  background: rgba(255, 255, 255, 0.05);
-  color: #94A3B8;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.badge-cadmium {
+  background: rgba(255, 85, 0, 0.1);
+  color: #FF661A;
+  border: 1px solid rgba(255, 85, 0, 0.3);
+}
+
+.badge-steel {
+  background: #171A21;
+  color: #C0C6D2;
+  border: 1px solid #2B313E;
+}
+
+/* Millimeter Tick Corner Marks */
+.tactical-corner {
+  position: relative;
+}
+.tactical-corner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-top: 1.5px solid #FF5500;
+  border-left: 1.5px solid #FF5500;
+}
+.tactical-corner::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 6px;
+  height: 6px;
+  border-bottom: 1.5px solid #FF5500;
+  border-right: 1.5px solid #FF5500;
 }

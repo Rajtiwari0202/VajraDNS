@@ -1,22 +1,22 @@
 import React, { useState } from 'react';
-import { Terminal, ShieldAlert, ShieldCheck, Zap, Sparkles, Clock, CheckCircle2, XCircle, ArrowRight, Layers, FileCode, Check, Eye } from 'lucide-react';
+import { Terminal, ShieldAlert, ShieldCheck, Zap, Sparkles, Clock, CheckCircle2, XCircle, ArrowRight, Layers, FileCode, Check, Eye, Compass, Cpu, Radio } from 'lucide-react';
 import { api } from '../services/api';
 
 export default function QueryPlayground({ onQueryComplete }) {
-  const [domain, setDomain] = useState('isro.gov.in');
+  const [domain, setDomain] = useState('telemetry.ursc.gov.in');
   const [queryType, setQueryType] = useState('A');
-  const [clientIp, setClientIp] = useState('192.168.1.105');
+  const [clientIp, setClientIp] = useState('192.168.10.45');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [showWirePacket, setShowWirePacket] = useState(false);
 
   const presets = [
-    { label: 'Sovereign Whitelist', domain: 'isro.gov.in', type: 'A', desc: 'Tier 1 Instant Resolution' },
+    { label: 'Sovereign Whitelist', domain: 'telemetry.ursc.gov.in', type: 'A', desc: 'Tier 1 Instant Resolution' },
     { label: 'Conficker DGA Botnet', domain: 'q7z8p49m21lk.biz', type: 'A', desc: 'Tier 3 AI DGA Block' },
     { label: 'Locky Ransomware DGA', domain: 'ab89fc12d09e3a.ru', type: 'A', desc: 'Tier 3 AI DGA Block' },
     { label: 'DNS Tunneling Exfil', domain: 'c2VjcmV0X3Bhc3N3b3JkX2V4Zmls.tunnel.darknet.cc', type: 'TXT', desc: 'Tier 4 Shannon Anomaly' },
     { label: 'STIX Threat Match', domain: 'c2-cobaltstrike-listener.xyz', type: 'A', desc: 'Tier 2 Bloom Filter Sinkhole' },
-    { label: 'Clean Enterprise', domain: 'github.com', type: 'A', desc: 'Clean Upstream Forward' }
+    { label: 'Clean Enterprise', domain: 'drdo.gov.in', type: 'A', desc: 'Clean Upstream Forward' }
   ];
 
   const handleResolve = async (customDomain = domain, customType = queryType) => {
@@ -57,38 +57,49 @@ export default function QueryPlayground({ onQueryComplete }) {
   const wireHeader = getWireHeader();
 
   return (
-    <div className="space-y-6">
-      {/* Top Card: Interactive Query Console */}
-      <div className="card-panel p-6">
-        <div className="flex items-center space-x-3.5 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-500/30 flex items-center justify-center text-blue-400 shadow-inner">
-            <Terminal className="w-5 h-5" />
+    <div className="space-y-5 font-sans">
+      {/* Top Card: Tactical Query Console */}
+      <div className="card-panel p-5 sm:p-6 border-[#232730] tactical-corner">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-[#232730]">
+          <div className="flex items-center space-x-3">
+            <div className="w-8 h-8 rounded bg-[#1A1E26] border border-[#2F3646] flex items-center justify-center text-[#FF5500]">
+              <Terminal className="w-4 h-4" />
+            </div>
+            <div>
+              <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-[#F2F4F8] flex items-center gap-2">
+                INTERACTIVE DNS INSPECTOR & EXPLAINABLE AI (XAI)
+              </h2>
+              <p className="text-[11px] font-mono text-[#8C93A3] mt-0.5">
+                4-Tier Zero-Trust Early-Exit Pipeline // Wire Decapsulation & Mathematical Attribution
+              </p>
+            </div>
           </div>
-          <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-white">
-              Interactive DNS Inspector & Explainable AI (XAI)
-            </h2>
-            <p className="text-xs text-zinc-400 mt-0.5">
-              Inspect real-time resolution telemetry, RFC 1035 wire packets, and transparent AI attribution through the 4-Tier Zero-Trust Pipeline
-            </p>
+
+          <div className="flex items-center gap-2 font-mono text-[10px] text-[#A0A6B5] bg-[#0E1015] px-2.5 py-1 rounded border border-[#232730]">
+            <Radio className="w-3 h-3 text-[#FF5500] animate-pulse" />
+            <span>NODE: ISRO-ISTRAC-V04</span>
           </div>
         </div>
 
         {/* Input Bar */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 mb-5">
           <div className="md:col-span-6">
-            <label className="block text-xs font-semibold text-zinc-300 mb-2">Domain Name to Query</label>
+            <label className="block text-[11px] font-mono font-semibold uppercase text-[#A0A6B5] mb-1.5">
+              Domain Name to Query
+            </label>
             <input
               type="text"
               value={domain}
               onChange={(e) => setDomain(e.target.value)}
-              placeholder="e.g., isro.gov.in or q7z8p49m.biz"
+              placeholder="e.g., telemetry.ursc.gov.in or q7z8p49m21lk.biz"
               className="w-full input-clean"
             />
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-semibold text-zinc-300 mb-2">Record Type</label>
+            <label className="block text-[11px] font-mono font-semibold uppercase text-[#A0A6B5] mb-1.5">
+              Record Type
+            </label>
             <select
               value={queryType}
               onChange={(e) => setQueryType(e.target.value)}
@@ -96,13 +107,15 @@ export default function QueryPlayground({ onQueryComplete }) {
             >
               <option value="A">A (IPv4)</option>
               <option value="AAAA">AAAA (IPv6)</option>
-              <option value="TXT">TXT (Data/SPF)</option>
+              <option value="TXT">TXT (Exfil/Payload)</option>
               <option value="CNAME">CNAME</option>
             </select>
           </div>
 
           <div className="md:col-span-2">
-            <label className="block text-xs font-semibold text-zinc-300 mb-2">Client Source IP</label>
+            <label className="block text-[11px] font-mono font-semibold uppercase text-[#A0A6B5] mb-1.5">
+              Client Source IP
+            </label>
             <input
               type="text"
               value={clientIp}
@@ -125,7 +138,7 @@ export default function QueryPlayground({ onQueryComplete }) {
               ) : (
                 <>
                   <Zap className="w-3.5 h-3.5" />
-                  <span>Inspect Query</span>
+                  <span>Inspect</span>
                 </>
               )}
             </button>
@@ -134,10 +147,10 @@ export default function QueryPlayground({ onQueryComplete }) {
 
         {/* Quick Presets */}
         <div>
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-400 block mb-2.5">
-            Quick Audit Presets:
+          <span className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#7D8494] block mb-2">
+            Tactical Audit Presets:
           </span>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
             {presets.map((p, idx) => (
               <button
                 key={idx}
@@ -146,10 +159,10 @@ export default function QueryPlayground({ onQueryComplete }) {
                   setQueryType(p.type);
                   handleResolve(p.domain, p.type);
                 }}
-                className="p-3 text-left bg-zinc-900/80 hover:bg-zinc-800 border border-white/[0.08] hover:border-blue-500/40 rounded-xl transition-all group"
+                className="p-2.5 text-left bg-[#15181F] hover:bg-[#1C2029] border border-[#232730] hover:border-[#FF5500]/50 rounded transition-all group"
               >
-                <div className="text-xs font-semibold text-zinc-200 group-hover:text-blue-400 truncate">{p.label}</div>
-                <div className="text-[10px] text-zinc-400 truncate mt-1">{p.desc}</div>
+                <div className="text-xs font-mono font-semibold text-[#E2E6EE] group-hover:text-[#FF5500] truncate">{p.label}</div>
+                <div className="text-[9.5px] font-mono text-[#7D8494] truncate mt-0.5">{p.desc}</div>
               </button>
             ))}
           </div>
@@ -158,40 +171,40 @@ export default function QueryPlayground({ onQueryComplete }) {
 
       {/* Decision Engine Breakdown & XAI Explanations */}
       {result && (
-        <div className="card-panel p-6 space-y-6">
+        <div className="card-panel p-5 sm:p-6 space-y-5 border-[#232730]">
           {/* Top Result Banner */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-white/[0.08]">
-            <div className="flex items-center space-x-4">
-              <div className={`p-3 rounded-xl ${
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[#232730]">
+            <div className="flex items-center space-x-3.5">
+              <div className={`p-2.5 rounded ${
                 result.verdict === 'BLOCK' ? 'badge-rose' : 'badge-emerald'
               }`}>
-                {result.verdict === 'BLOCK' ? <ShieldAlert className="w-7 h-7" /> : <ShieldCheck className="w-7 h-7" />}
+                {result.verdict === 'BLOCK' ? <ShieldAlert className="w-6 h-6" /> : <ShieldCheck className="w-6 h-6" />}
               </div>
               <div>
-                <div className="flex items-center space-x-3">
-                  <h3 className="text-lg font-mono font-bold text-white">{result.domain}</h3>
-                  <span className={`px-2.5 py-0.5 text-xs font-mono font-bold uppercase rounded ${
+                <div className="flex items-center space-x-2.5">
+                  <h3 className="text-base font-mono font-bold text-[#F2F4F8]">{result.domain}</h3>
+                  <span className={`px-2 py-0.5 text-[10px] font-mono font-bold uppercase rounded ${
                     result.verdict === 'BLOCK' ? 'badge-rose' : 'badge-emerald'
                   }`}>
                     {result.verdict}: {result.action}
                   </span>
                 </div>
-                <p className="text-xs text-zinc-400 mt-1">
-                  Threat Category: <span className={result.verdict === 'BLOCK' ? 'text-rose-400 font-semibold' : 'text-emerald-400 font-semibold'}>{result.threat_category}</span> • Decision Stage: <span className="text-zinc-200 font-mono">{result.tier}</span>
+                <p className="text-xs font-mono text-[#8C93A3] mt-0.5">
+                  Classification: <span className={result.verdict === 'BLOCK' ? 'text-[#FF3B30] font-bold' : 'text-[#00E599] font-bold'}>{result.threat_category}</span> • Stage: <span className="text-[#E2E6EE]">{result.tier}</span>
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center space-x-6 font-mono text-right text-xs">
+            <div className="flex items-center space-x-5 font-mono text-right text-xs">
               <div>
-                <div className="text-[11px] text-zinc-400 uppercase">Latency</div>
-                <div className={`text-lg font-bold ${result.latency_ms < 25 ? 'text-emerald-400' : 'text-zinc-200'}`}>
+                <div className="text-[10px] text-[#7D8494] uppercase">Latency SLA</div>
+                <div className={`text-base font-bold ${result.latency_ms < 25 ? 'text-[#00E599]' : 'text-[#F2F4F8]'}`}>
                   {result.latency_ms} ms
                 </div>
               </div>
-              <div className="border-l border-white/[0.08] pl-6">
-                <div className="text-[11px] text-zinc-400 uppercase">Threat Score</div>
-                <div className={`text-lg font-bold ${result.threat_score > 50 ? 'text-rose-400' : 'text-emerald-400'}`}>
+              <div className="border-l border-[#232730] pl-5">
+                <div className="text-[10px] text-[#7D8494] uppercase">Threat Index</div>
+                <div className={`text-base font-bold ${result.threat_score > 50 ? 'text-[#FF3B30]' : 'text-[#00E599]'}`}>
                   {result.threat_score}%
                 </div>
               </div>
@@ -199,66 +212,66 @@ export default function QueryPlayground({ onQueryComplete }) {
           </div>
 
           {/* 4-Tier Pipeline Stepper Visualization */}
-          <div className="pb-5 border-b border-white/[0.08]">
-            <div className="flex items-center justify-between mb-3.5">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-2">
-                <Layers className="w-4 h-4 text-blue-400" />
-                4-Tier Zero-Trust Decision Progression
+          <div className="pb-4 border-b border-[#232730]">
+            <div className="flex items-center justify-between mb-3">
+              <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#A0A6B5] flex items-center gap-1.5">
+                <Layers className="w-3.5 h-3.5 text-[#FF5500]" />
+                4-Tier Early-Exit Progression
               </h4>
 
               <button
                 onClick={() => setShowWirePacket(!showWirePacket)}
-                className="btn-secondary text-[11px] py-1 px-2.5 font-mono"
+                className="btn-secondary text-[10.5px] py-1 px-2.5 font-mono"
               >
-                <Eye className="w-3.5 h-3.5 text-blue-400" />
-                <span>{showWirePacket ? "Hide Wire Packet" : "View RFC 1035 Wire Packet"}</span>
+                <Eye className="w-3.5 h-3.5 text-[#FF5500]" />
+                <span>{showWirePacket ? "Hide Wire Header" : "View RFC 1035 Wire Packet"}</span>
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
               
               {/* Tier 1 */}
-              <div className={`p-4 rounded-xl border transition-all ${
-                result.tier.includes('Tier 1') ? 'bg-blue-950/30 border-blue-500/50 text-blue-200' : 'bg-zinc-900/60 border-white/[0.06] text-zinc-400'
+              <div className={`p-3 rounded border transition-all ${
+                result.tier.includes('Tier 1') ? 'bg-[#FF5500]/10 border-[#FF5500]/40 text-[#F2F4F8]' : 'bg-[#15181F] border-[#232730] text-[#7D8494]'
               }`}>
-                <div className="flex items-center justify-between mb-1.5 font-semibold">
-                  <span>Tier 1: Cache / Whitelist</span>
-                  {result.tier.includes('Tier 1') ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <span className="text-[10px] font-mono text-zinc-400">PASSED</span>}
+                <div className="flex items-center justify-between mb-1 font-mono font-semibold text-xs">
+                  <span>Tier 1: Whitelist/Cache</span>
+                  {result.tier.includes('Tier 1') ? <CheckCircle2 className="w-3.5 h-3.5 text-[#00E599]" /> : <span className="text-[9px] text-[#7D8494]">PASSED</span>}
                 </div>
-                <p className="text-[11px] text-zinc-400">In-memory sub-ms LRU cache</p>
+                <p className="text-[10px] font-mono text-[#8C93A3]">O(1) in-memory LRU cache</p>
               </div>
 
               {/* Tier 2 */}
-              <div className={`p-4 rounded-xl border transition-all ${
-                result.tier.includes('Tier 2') ? 'bg-rose-950/30 border-rose-500/50 text-rose-200' : 'bg-zinc-900/60 border-white/[0.06] text-zinc-400'
+              <div className={`p-3 rounded border transition-all ${
+                result.tier.includes('Tier 2') ? 'bg-[#FF3B30]/10 border-[#FF3B30]/40 text-[#F2F4F8]' : 'bg-[#15181F] border-[#232730] text-[#7D8494]'
               }`}>
-                <div className="flex items-center justify-between mb-1.5 font-semibold">
-                  <span>Tier 2: STIX / TAXII Feeds</span>
-                  {result.tier.includes('Tier 2') ? <XCircle className="w-4 h-4 text-rose-400" /> : <span className="text-[10px] font-mono text-zinc-400">CLEAN</span>}
+                <div className="flex items-center justify-between mb-1 font-mono font-semibold text-xs">
+                  <span>Tier 2: STIX/TAXII</span>
+                  {result.tier.includes('Tier 2') ? <XCircle className="w-3.5 h-3.5 text-[#FF3B30]" /> : <span className="text-[9px] text-[#7D8494]">CLEAN</span>}
                 </div>
-                <p className="text-[11px] text-zinc-400">Bloom Filter threat intelligence</p>
+                <p className="text-[10px] font-mono text-[#8C93A3]">10M-bit Bloom filter</p>
               </div>
 
               {/* Tier 3 */}
-              <div className={`p-4 rounded-xl border transition-all ${
-                result.tier.includes('Tier 3') ? 'bg-rose-950/30 border-rose-500/50 text-rose-200' : 'bg-zinc-900/60 border-white/[0.06] text-zinc-400'
+              <div className={`p-3 rounded border transition-all ${
+                result.tier.includes('Tier 3') ? 'bg-[#FF3B30]/10 border-[#FF3B30]/40 text-[#F2F4F8]' : 'bg-[#15181F] border-[#232730] text-[#7D8494]'
               }`}>
-                <div className="flex items-center justify-between mb-1.5 font-semibold">
+                <div className="flex items-center justify-between mb-1 font-mono font-semibold text-xs">
                   <span>Tier 3: AI DGA Model</span>
-                  {result.tier.includes('Tier 3') ? <XCircle className="w-4 h-4 text-rose-400" /> : <span className="text-[10px] font-mono text-zinc-400">BENIGN</span>}
+                  {result.tier.includes('Tier 3') ? <XCircle className="w-3.5 h-3.5 text-[#FF3B30]" /> : <span className="text-[9px] text-[#7D8494]">BENIGN</span>}
                 </div>
-                <p className="text-[11px] text-zinc-400">1.08ms ONNX ML Classifier</p>
+                <p className="text-[10px] font-mono text-[#8C93A3]">15-feature LightGBM (1.08ms)</p>
               </div>
 
               {/* Tier 4 */}
-              <div className={`p-4 rounded-xl border transition-all ${
-                result.tier.includes('Tier 4') ? 'bg-rose-950/30 border-rose-500/50 text-rose-200' : 'bg-zinc-900/60 border-white/[0.06] text-zinc-400'
+              <div className={`p-3 rounded border transition-all ${
+                result.tier.includes('Tier 4') ? 'bg-[#FF3B30]/10 border-[#FF3B30]/40 text-[#F2F4F8]' : 'bg-[#15181F] border-[#232730] text-[#7D8494]'
               }`}>
-                <div className="flex items-center justify-between mb-1.5 font-semibold">
+                <div className="flex items-center justify-between mb-1 font-mono font-semibold text-xs">
                   <span>Tier 4: Tunneling Shield</span>
-                  {result.tier.includes('Tier 4') ? <XCircle className="w-4 h-4 text-rose-400" /> : <span className="text-[10px] font-mono text-zinc-400">CLEAN</span>}
+                  {result.tier.includes('Tier 4') ? <XCircle className="w-3.5 h-3.5 text-[#FF3B30]" /> : <span className="text-[9px] text-[#7D8494]">CLEAN</span>}
                 </div>
-                <p className="text-[11px] text-zinc-400">Shannon entropy exfil detector</p>
+                <p className="text-[10px] font-mono text-[#8C93A3]">Shannon entropy H(X) &ge; 3.4</p>
               </div>
 
             </div>
@@ -266,56 +279,56 @@ export default function QueryPlayground({ onQueryComplete }) {
 
           {/* RFC 1035 RAW WIRE PACKET INSPECTOR (When toggled) */}
           {showWirePacket && wireHeader && (
-            <div className="p-5 rounded-xl bg-[#0B0F19] border border-blue-500/30 space-y-3 font-mono text-xs">
-              <div className="flex items-center justify-between text-blue-400 font-bold">
-                <span>RFC 1035 DNS WIRE HEADER & FLAGS</span>
+            <div className="p-4 rounded bg-[#0A0C10] border border-[#2F3646] space-y-2.5 font-mono text-xs">
+              <div className="flex items-center justify-between text-[#FF5500] font-bold text-xs">
+                <span>RFC 1035 WIRE PACKET DECAPSULATION</span>
                 <span>TXID: {wireHeader.txId}</span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-zinc-300">
-                <div className="p-2 rounded bg-zinc-900 border border-white/5">
-                  <span className="text-zinc-500 block">QR (Response):</span> {wireHeader.flags.qr} (Response)
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10.5px] text-[#C0C6D2]">
+                <div className="p-2 rounded bg-[#14171E] border border-[#232730]">
+                  <span className="text-[#7D8494] block text-[9.5px]">QR (Response):</span> {wireHeader.flags.qr} (Response)
                 </div>
-                <div className="p-2 rounded bg-zinc-900 border border-white/5">
-                  <span className="text-zinc-500 block">Opcode:</span> {wireHeader.flags.opcode} (Standard)
+                <div className="p-2 rounded bg-[#14171E] border border-[#232730]">
+                  <span className="text-[#7D8494] block text-[9.5px]">Opcode:</span> {wireHeader.flags.opcode} (Standard)
                 </div>
-                <div className="p-2 rounded bg-zinc-900 border border-white/5">
-                  <span className="text-zinc-500 block">AA (Authoritative):</span> {wireHeader.flags.aa}
+                <div className="p-2 rounded bg-[#14171E] border border-[#232730]">
+                  <span className="text-[#7D8494] block text-[9.5px]">AA (Authoritative):</span> {wireHeader.flags.aa}
                 </div>
-                <div className="p-2 rounded bg-zinc-900 border border-white/5">
-                  <span className="text-zinc-500 block">RCODE:</span> {wireHeader.flags.rcode} ({wireHeader.flags.rcode === 0 ? 'NOERROR' : 'NXDOMAIN'})
+                <div className="p-2 rounded bg-[#14171E] border border-[#232730]">
+                  <span className="text-[#7D8494] block text-[9.5px]">RCODE:</span> {wireHeader.flags.rcode} ({wireHeader.flags.rcode === 0 ? 'NOERROR' : 'NXDOMAIN / SINKHOLED'})
                 </div>
               </div>
-              <div className="text-[11px] text-zinc-400 pt-1">
-                Raw Wire Decapsulation: <span className="text-zinc-200">UDP Port 53 -> Length: 64 bytes -> Protocol: RFC 1035 wire format compliant</span>
+              <div className="text-[10.5px] text-[#8C93A3] pt-1">
+                Wire Protocol: <span className="text-[#E2E6EE]">UDP Port 53 // Packet Length: 64 bytes // Native DNS Datagram Format</span>
               </div>
             </div>
           )}
 
           {/* Explainable AI (XAI) Attribution & Resolved Answers */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             {/* Left: XAI Reasoning */}
-            <div className="p-5 rounded-xl bg-zinc-900/80 border border-white/[0.06]">
-              <h4 className="font-semibold text-white uppercase tracking-wider mb-3 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-blue-400" />
-                Explainable AI (XAI) Feature Attribution
+            <div className="p-4 rounded bg-[#15181F] border border-[#232730]">
+              <h4 className="font-mono font-bold text-[#F2F4F8] uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-[#FF5500]" />
+                Explainable AI (XAI) Mathematical Attribution
               </h4>
-              <p className="text-zinc-200 leading-relaxed p-4 rounded-lg bg-[#0B0F19] border border-white/[0.06] font-mono text-xs">
+              <p className="text-[#C0C6D2] leading-relaxed p-3 rounded bg-[#0B0D11] border border-[#232730] font-mono text-xs">
                 {result.xai_explanation}
               </p>
             </div>
 
             {/* Right: Resolved DNS Wire Records */}
-            <div className="p-5 rounded-xl bg-zinc-900/80 border border-white/[0.06]">
-              <h4 className="font-semibold text-white uppercase tracking-wider mb-3 flex items-center gap-2">
-                <Clock className="w-4 h-4 text-zinc-400" />
+            <div className="p-4 rounded bg-[#15181F] border border-[#232730]">
+              <h4 className="font-mono font-bold text-[#F2F4F8] uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#7D8494]" />
                 Returned DNS Answer Records (TTL: {result.ttl}s)
               </h4>
-              <div className="space-y-2 font-mono">
+              <div className="space-y-1.5 font-mono">
                 {result.answers?.map((ans, i) => (
-                  <div key={i} className="flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-[#0B0F19] text-xs border border-white/[0.06]">
-                    <span className="text-zinc-400">{result.domain}.</span>
-                    <span className="text-zinc-400">{result.query_type}</span>
-                    <span className={result.verdict === 'BLOCK' ? 'text-rose-400 font-bold' : 'text-emerald-400 font-bold'}>
+                  <div key={i} className="flex items-center justify-between px-3 py-2 rounded bg-[#0B0D11] text-xs border border-[#232730]">
+                    <span className="text-[#8C93A3]">{result.domain}.</span>
+                    <span className="text-[#7D8494]">{result.query_type}</span>
+                    <span className={result.verdict === 'BLOCK' ? 'text-[#FF3B30] font-bold' : 'text-[#00E599] font-bold'}>
                       {ans}
                     </span>
                   </div>
